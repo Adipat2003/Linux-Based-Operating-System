@@ -1,29 +1,11 @@
-# Linux-Based-Operating-System
+# Educational x86 operating system
 
-This OS is designed with specific functionalities such as dynamic memory allocation, file system utilities, and system calls.
+This repository contains a 32-bit x86 teaching operating system written in C and assembly for a Multiboot bootloader. Its source includes paging, interrupt handling, a scheduler, terminal and device drivers, a filesystem, and process-related system calls. The repository also includes historical build objects, a kernel image, a filesystem image, and a boot disk image.
 
-## Dynamic Memory Allocation
-- Implements a dynamic memory allocator (similar to malloc).
-- Keeps track of free pages.
-- Includes a malloc system call that adds a new page to the program's page table or page directory.
-- Remember that implementing dynamic memory will not get you any extra credit if you don't have a way of demoing the functionality. For example, writing a short user program or some kind of kernel-level functionality.
+## Build and run status
 
-## File System Utilities
-- The open system call provides access to the file system.
-- Finds the directory entry corresponding to the named file.
-- Allocates an unused file descriptor.
-- Sets up any data necessary to handle the given type of file (directory, RTC device, or regular file).
-- If the named file does not exist or no descriptors are free, the call returns -1.
+The original build expects a Linux environment with GNU make and an x86-capable GCC and binutils toolchain. The existing Makefile builds `bootimg` after `make dep` and `make`. It was written for an older course environment and has not been verified with a current toolchain. The included `bootimg` and disk image are historical artifacts and may not match the source.
 
-## System Calls
-- Supports system calls via a common IDT entry.
-- Includes syscall value checking, register save and restore, and a jump table to C functions that implement the system calls themselves.
-- The execute call returns -1 if the command cannot be executed, for example, if the program does not exist or the filename specified is not an executable, 256 if the program dies by an exception, or a value in the range 0 to 255 if the program executes a halt system call, in which case the value returned is that given by the program's call to halt.
+The historical `debug.sh` modifies the disk image, requires elevated privileges, and deletes fixed directories at `/tmp/mp3` and `/mnt/tmpmp3`. Review it and use a disposable environment before running it. Building the kernel no longer invokes that script automatically.
 
-## Memory Map
-- The kernel and video memory are at the same location in virtual memory as they are in physical memory.
-- The kernel code is already loaded at 4 MB, so you need only map virtual memory 4-8 MB to physical memory at 4-8 MB.
-
-## Exception and Interrupt Handling
-- Handles exceptions and interrupts.
-- The exception handler uses the printing support to report errors when an exception occurs in the kernel, and should squash any user-level program that produces an exception, returning control to the shell (the shell should not cause an exception in a working OS).
+Running the complete system requires a compatible x86 emulator or machine and a bootloader configured to load the kernel and filesystem module. The original course-specific setup described in `INSTALL` is not included, and the boot process has not been verified from this checkout.
